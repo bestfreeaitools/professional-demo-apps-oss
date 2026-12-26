@@ -2,7 +2,7 @@
 
 Turn a small-business workflow into a testable, static prototype with a coding agent. Start from a brief, map the decisions people make, and check the result against fictional records.
 
-**v0.6.0-rc.3** · [Quickstart](docs/quickstart.md) · [Screenshots](docs/gallery.md) · [Agent compatibility](COMPATIBILITY.md) · [Release notes](RELEASE.md) · [MIT](LICENSE)
+**v0.6.0-rc.4** · [Quickstart](docs/quickstart.md) · [Screenshots](docs/gallery.md) · [Agent compatibility](COMPATIBILITY.md) · [Release notes](RELEASE.md) · [MIT](LICENSE)
 
 ![Apex workshop board with four service bays, eight fictional jobs and a £1,240 quote total](docs/screenshots/garage-management.png)
 
