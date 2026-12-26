@@ -1,8 +1,18 @@
+# Phase 9G · v0.6.0-rc.3
+
+The prior rc.2 private hosted run passed all six jobs. This revision migrates three official GitHub actions to full Node 24-compatible commit pins and disables automatic npm caching. It also checks launcher version consistency. See [Compatibility](COMPATIBILITY.md) for scope. This is a local review candidate; hosted rc.3 execution is pending. Local history and dependency review evidence is kept outside the public-export tree.
+
+- Core and reliability: 35 unique tests on Python 3.10.22, 3.12.16 and 3.13.5 (105 executions), all passed; inventory, five packs, 86 local Markdown references and six screenshots also passed on each runtime.
+- Three portability installations passed on Node 24.24.0 and Skills CLI 1.12.2; local Codex metadata discovery passed. No live model inference.
+- Browser and security suites passed for all three apps using the hash-locked Playwright 1.66.1 and standalone Chromium 158.0.8127.0. The Playwright-managed browser download was unavailable in the local environment, so this is not evidence of the exact CI browser environment.
+- actionlint 1.7.12 passed. The hash-locked secret scanner detected the synthetic source probes and only the three reviewed public CSP digests in the candidate.
+- All nine Python and four npm package versions checked against package advisories and OSV: no listed vulnerabilities matched at the time of review. This is not a security guarantee.
+
 # Phase 9D · v0.6.0-rc.2
 
 The rc.1 private hosted workflow passed the three Python jobs, browser job and installer portability job. The secret-report step rejected a finding in generated checkout metadata. This is not evidence of a confirmed credential. The exact hosted match was not recovered.
 
-This local revision excludes only root Git metadata, proves detection is still active for three synthetic source probes, and runs the same scanner and restrictive report validator. The new scope is tested in a disposable Git checkout. Hosted verification of this revision is pending separate approval.
+This local revision excludes only root Git metadata, proves detection is still active for three synthetic source probes, and runs the same scanner and restrictive report validator. The new scope is tested in a disposable Git checkout. The subsequent private hosted rc.2 run passed all six jobs.
 
 # Phase 8 · v0.6.0-rc.1
 

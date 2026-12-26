@@ -3,7 +3,7 @@ name: professional-demo-apps
 description: Guide users from small-business niche discovery through evidence-based research, static dashboard prototyping, QA and handoff. Use for industry demos, workflow blueprints and prototype reviews.
 license: MIT
 metadata:
-  version: "0.6.0-rc.2"
+  version: "0.6.0-rc.3"
 ---
 
 # Professional Demo Apps

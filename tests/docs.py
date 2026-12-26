@@ -23,4 +23,5 @@ for name in ('bug','feature'):
 version=re.search(r'version: "([^"]+)"',(root/'skills/professional-demo-apps/SKILL.md').read_text()).group(1)
 for name in ['README.md','RELEASE.md','CHANGELOG.md','TEST-REPORT.md']:
     assert version in (root/name).read_text(encoding='utf8')
+assert f'Professional Demo Apps / {version}' in (root/'START.html').read_text(encoding='utf8')
 print('PASS',links,'local Markdown references, six gallery images, templates and release version')
