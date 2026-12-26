@@ -1,6 +1,12 @@
+# Phase 10C · v0.6.0-rc.4
+
+CodeQL alert #1 (py/bad-tag-filter) concerned case-sensitive HTML script extraction in a test helper. The regex is removed; the parser requires a single plain inline script and exact CSP script-src digest. The exception remains scoped to the reviewed paths, line, digest and scanner finding type. The regression suite runs in the existing secrets job. See [Compatibility](COMPATIBILITY.md) for hosted and local scope. This candidate is local only; CodeQL closure must be verified after an approved pull request and merge. Local retest: Python 3.10.22, 3.12.16 and 3.13.5 each passed 24 integration tests, 11 reliability tests and 20 new regression tests (165 executions of 55 unique tests), inventory, five packs and documentation checks. Three browser and security suites passed using Playwright 1.66.1 with standalone Chromium 158.0.8127.0, not the hosted managed browser. Three installer layouts and local Codex discovery passed; no model calls. actionlint 1.7.12 passed. The hash-locked scanner found only three reviewed CSP digests; the synthetic scope probe still detects source markers. Fresh PyPI, npm and OSV queries found no matching listed vulnerabilities for the locked dependencies; all nine wheel hashes matched registry metadata. No security scan guarantees absence of vulnerabilities.
+
+Historical test records follow.
+
 # Phase 9G · v0.6.0-rc.3
 
-The prior rc.2 private hosted run passed all six jobs. This revision migrates three official GitHub actions to full Node 24-compatible commit pins and disables automatic npm caching. It also checks launcher version consistency. See [Compatibility](COMPATIBILITY.md) for scope. This is a local review candidate; hosted rc.3 execution is pending. Local history and dependency review evidence is kept outside the public-export tree.
+The prior rc.2 private hosted run passed all six jobs. This revision migrates three official GitHub actions to full Node 24-compatible commit pins and disables automatic npm caching. It also checks launcher version consistency. See [Compatibility](COMPATIBILITY.md) for scope. At the time of that local review hosted rc.3 was pending; the subsequent hosted run passed all six toolkit jobs without warnings. Local history and dependency review evidence is kept outside the public-export tree.
 
 - Core and reliability: 35 unique tests on Python 3.10.22, 3.12.16 and 3.13.5 (105 executions), all passed; inventory, five packs, 86 local Markdown references and six screenshots also passed on each runtime.
 - Three portability installations passed on Node 24.24.0 and Skills CLI 1.12.2; local Codex metadata discovery passed. No live model inference.
