@@ -4,7 +4,8 @@ These entries describe local review builds. They do not represent public release
 
 | Candidate | Main change |
 | --- | --- |
-| [0.6.0-rc.1](RELEASE.md) | Security hardening, dependency locks and final audit |
+| [0.6.0-rc.2](RELEASE.md) | Scope secret scanner to the release tree and verify the exclusion |
+| 0.6.0-rc.1 | Security hardening, dependency locks and final audit |
 | 0.5.0-rc.1 | Documentation, screenshots, community policies and release checks |
 | 0.4.0-rc.1 | Installer tests, Codex discovery, reliability suite and CI matrix |
 | 0.3.0-rc.1 | Three working dashboards, five industry briefs, browser tests |

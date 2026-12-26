@@ -1,6 +1,12 @@
+# Phase 9D · v0.6.0-rc.2
+
+The rc.1 private hosted workflow passed the three Python jobs, browser job and installer portability job. The secret-report step rejected a finding in generated checkout metadata. This is not evidence of a confirmed credential. The exact hosted match was not recovered.
+
+This local revision excludes only root Git metadata, proves detection is still active for three synthetic source probes, and runs the same scanner and restrictive report validator. The new scope is tested in a disposable Git checkout. Hosted verification of this revision is pending separate approval.
+
 # Phase 8 · v0.6.0-rc.1
 
-Final local review adds browser security regression checks across all three example apps, locked CI dependencies and an explicit check of the secret scanner report. Dependency advisories are a point-in-time check, not a guarantee. See [security policy](SECURITY.md). Hosted CI and live model execution are not verified.
+Final local review adds browser security regression checks across all three example apps, locked CI dependencies and an explicit check of the secret scanner report. Dependency advisories are a point-in-time check, not a guarantee. See [security policy](SECURITY.md). At the time of that local review, hosted CI and live model execution were not verified.
 
 # Phase 7 · v0.5.0-rc.1
 

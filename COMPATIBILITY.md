@@ -1,4 +1,4 @@
-# Compatibility and verification · v0.6.0-rc.1
+# Compatibility and verification · v0.6.0-rc.2
 
 ## What ran
 Linux, temporary projects, Skills CLI 1.12.2 in copy mode, Node 24.24.0. The installer used a local path. Each target received the same 17 files byte for byte, including the MIT license. Each installed Python helper produced identical output on the fictional garage input. This verifies file layout and helper execution. No model inference was invoked.
@@ -36,9 +36,9 @@ The Codex check launches a local metadata service in an empty temporary home. Th
 
 ## Phase 8 additions
 
-The CI installer tree is locked with npm integrity metadata and Python development tools with Linux x86-64 wheel hashes. The three verified CSP digests are public, not credentials; any other secret scanner match fails CI. The security browser suite checks corrupted storage, literal text rendering and an observed CSP violation event. No new hosted CI execution is claimed.
+The CI installer tree is locked with npm integrity metadata and Python development tools with Linux x86-64 wheel hashes. The three verified CSP digests are public, not credentials; any other secret scanner match fails CI. The security browser suite checks corrupted storage, literal text rendering and an observed CSP violation event. No hosted CI execution was claimed at that phase.
 
 ## CI and maintenance
-The workflow is prepared for pull requests, pushes and manual runs. It grants read access to repository contents. Dependencies are installed on disposable runners. The core matrix covers three Python versions. Separate jobs exercise Skills CLI installation, secret detection and Playwright-managed Chromium with hash-locked Playwright 1.66.1. No publish, deployment or credential-requiring agent job is provided. Hosted GitHub Actions has not run. Confirm runner tools and managed browser versions on the first authorized push.
+The workflow is prepared for pull requests, pushes and manual runs. It grants read access to repository contents. Dependencies are installed on disposable runners. The core matrix covers three Python versions. Separate jobs exercise Skills CLI installation, secret detection and Playwright-managed Chromium with hash-locked Playwright 1.66.1. No publish, deployment or credential-requiring agent job is provided. The rc.1 private hosted CI run passed five jobs; its secrets job failed on generated Git checkout metadata. The rc.2 scanner excludes only the root Git metadata directory and verifies that ordinary and similarly named source files remain in scope. Hosted CI for rc.2 has not run. Confirm all six jobs on the exact new commit after separate authorization.
 
 The package validator expects a clean checkout. Generate outputs outside the tree. When maintaining this release, inspect every changed path before refreshing SHA256SUMS. Include approved regular files except SHA256SUMS itself, exclude Git metadata, preserve LF endings and sort paths. Compare the release archive against a trusted external digest before distribution.
