@@ -1,0 +1,166 @@
+{
+  "project": "Juniper",
+  "selected": "Dinner service",
+  "locale": "en-GB",
+  "synthetic": true,
+  "research": [
+    {
+      "claim": "Table capacity is fixed at 2, 4 or 6. Each sitting lasts one hour.",
+      "basis": "fixture",
+      "source": "Illustrative workflow"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Manual register",
+      "gap": "Reject parties larger than table capacity and overlapping reservations.",
+      "source": "Design assumption"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "actor": "Host",
+      "goal": "Allocate a reservation",
+      "acceptance": "Reject parties larger than table capacity and overlapping reservations."
+    },
+    {
+      "id": "R2",
+      "actor": "Host",
+      "goal": "Track progress",
+      "acceptance": "Advance one state and refresh the status counts."
+    }
+  ],
+  "flows": [
+    {
+      "requirement": "R1",
+      "screen": "Dinner service",
+      "start": "Booked",
+      "end": "Seated",
+      "exception": "Reject parties larger than table capacity and overlapping reservations."
+    },
+    {
+      "requirement": "R2",
+      "screen": "Dinner service",
+      "start": "Seated",
+      "end": "Finished",
+      "exception": "Reject an invalid transition."
+    }
+  ],
+  "design": {
+    "keyboard": "Use labelled controls and Escape to close",
+    "mobile": "Stack table cards",
+    "status": "Display state as text"
+  },
+  "records": [
+    {
+      "id": "RE-101",
+      "label": "Alder",
+      "unit": "T01",
+      "amount": 2,
+      "hour": 17,
+      "status": "Seated"
+    },
+    {
+      "id": "RE-102",
+      "label": "Finch",
+      "unit": "T02",
+      "amount": 4,
+      "hour": 17,
+      "status": "Seated"
+    },
+    {
+      "id": "RE-103",
+      "label": "Moss",
+      "unit": "T04",
+      "amount": 3,
+      "hour": 18,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-104",
+      "label": "Wren",
+      "unit": "T05",
+      "amount": 5,
+      "hour": 18,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-105",
+      "label": "Cedar",
+      "unit": "T06",
+      "amount": 2,
+      "hour": 19,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-106",
+      "label": "Brook",
+      "unit": "T03",
+      "amount": 2,
+      "hour": 20,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-107",
+      "label": "Elm",
+      "unit": "T02",
+      "amount": 4,
+      "hour": 20,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-108",
+      "label": "Bay",
+      "unit": "T01",
+      "amount": 2,
+      "hour": 16,
+      "status": "Finished"
+    }
+  ],
+  "checks": [
+    {
+      "requirement": "R1",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement": "R2",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "limitations": "Synthetic single-day exercise. No real integrations. Recheck after customization.",
+  "ui": {
+    "idx": 0,
+    "noun": "Reservation",
+    "name": "Guest alias",
+    "res": "Table",
+    "metric": "Guests",
+    "states": [
+      "Booked",
+      "Seated",
+      "Finished"
+    ],
+    "actions": [
+      "Seat party",
+      "Finish visit"
+    ],
+    "place": "North room",
+    "units": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06"
+    ],
+    "capacity": [
+      2,
+      4,
+      2,
+      4,
+      6,
+      6
+    ],
+    "choices": []
+  }
+}

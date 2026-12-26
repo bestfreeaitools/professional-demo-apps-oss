@@ -1,0 +1,25 @@
+# Phase 8 · v0.6.0-rc.1
+
+Final local review adds browser security regression checks across all three example apps, locked CI dependencies and an explicit check of the secret scanner report. Dependency advisories are a point-in-time check, not a guarantee. See [security policy](SECURITY.md). Hosted CI and live model execution are not verified.
+
+# Phase 7 · v0.5.0-rc.1
+
+An additional regression test ensures that two transitions sharing a screen produce one screen name in the build brief. The review checks cover relative Markdown paths, screenshot dimensions, issue template headers and version consistency. Run `python3 -I tests/docs.py` from the root. The gallery captures use fresh browser contexts with fictional data. Local tests do not establish that GitHub has rendered or accepted these templates.
+
+For Phase 6 results see [Compatibility](COMPATIBILITY.md). Earlier test records follow.
+
+# Phase 5 | Example apps and industry briefs
+Three local HTML applications were exercised via the launcher in headless Chromium. All opened with eight fictional records. Juniper showed 24 covers, Fieldwork two unresolved urgent repairs and Apex £1,240 in sample quotes. Each app passed tests for search, status and resource filters, conflict rejection, creation, editing, reload, both forward transitions, removal and reset. Juniper also rejected oversized parties. No page errors were reported during the scripted run.
+
+Document width, ticket overflow and form fit were checked at 1440, 1366, 1024, 768, 390 and 360 CSS pixels. Interaction tests ran at 360. These are simulated viewport checks in one browser. Physical devices, other browsers, screen readers and hosted deployments remain unverified. No live calls, production storage, login or payments are implemented.
+
+All five briefs passed the Phase 4 reviewer and the three embedded app fixtures matched their JSON packs. The blank QA declarations remain unverified by design for each new project. Browser tests use external development tools. No browser binaries or external libraries ship with the sample apps.
+
+# Local integration report | 0.2.0-rc.1
+26 December 2026 · Review build
+
+24 tests passed locally. Run the verbose command in README for individual results. Seven tests cover a complete synthetic run, all twelve early-stop positions, reported pass and failure handling, untrusted inputs, isolated copying with file comparison, and malformed CLI input. Seventeen rejection tests cover invalid data declarations, shortlist dimensions and ratings, duplicates, unknown choices, evidence categories, missing sources, incomplete requirements, state transitions, responsive design, records, QA coverage, evidence and feedback.
+
+The garage case is an input fixture. Its QA is deliberately NOT VERIFIED. The helper checks structured fields and consistency. It cannot authenticate sources, detect every personal detail, confirm that a person approved an operation or prove a model will follow instructions. It has no remote action implementation. The local tests exercise Python and package structure. Live Codex, Claude Code, Cursor, browser application tests and hosted GitHub Actions remain unverified. See tests/scenarios.md for host checks.
+
+The original MIT attribution is retained. No external skill is bundled. The review ZIP excludes Git history and populated customer records. The sample is fictional. Publication requires separate authorization.

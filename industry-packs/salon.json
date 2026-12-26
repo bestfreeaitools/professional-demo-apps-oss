@@ -1,0 +1,120 @@
+{
+  "project": "Willow",
+  "selected": "Appointment diary",
+  "locale": "en-GB",
+  "synthetic": true,
+  "research": [
+    {
+      "claim": "Appointments occupy one hour.",
+      "basis": "fixture",
+      "source": "Illustrative workflow"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Manual register",
+      "gap": "Prevent double-booking a stylist.",
+      "source": "Design assumption"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "actor": "Receptionist",
+      "goal": "Allocate a appointment",
+      "acceptance": "Prevent double-booking a stylist."
+    },
+    {
+      "id": "R2",
+      "actor": "Receptionist",
+      "goal": "Track progress",
+      "acceptance": "Advance one state and refresh the status counts."
+    }
+  ],
+  "flows": [
+    {
+      "requirement": "R1",
+      "screen": "Appointment diary",
+      "start": "Reserved",
+      "end": "Arrived",
+      "exception": "Prevent double-booking a stylist."
+    },
+    {
+      "requirement": "R2",
+      "screen": "Appointment diary",
+      "start": "Arrived",
+      "end": "Complete",
+      "exception": "Reject an invalid transition."
+    }
+  ],
+  "design": {
+    "keyboard": "Use labelled controls and Escape to close",
+    "mobile": "Show agenda",
+    "status": "Display state as text"
+  },
+  "records": [
+    {
+      "id": "SA-101",
+      "label": "Cut",
+      "unit": "Ali",
+      "amount": 1,
+      "hour": 9,
+      "status": "Reserved"
+    },
+    {
+      "id": "SA-102",
+      "label": "Style",
+      "unit": "Jay",
+      "amount": 2,
+      "hour": 10,
+      "status": "Arrived"
+    },
+    {
+      "id": "SA-103",
+      "label": "Trim",
+      "unit": "Kim",
+      "amount": 3,
+      "hour": 11,
+      "status": "Complete"
+    }
+  ],
+  "checks": [
+    {
+      "requirement": "R1",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement": "R2",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "limitations": "Synthetic single-day exercise. No real integrations. Recheck after customization.",
+  "ui": {
+    "idx": 3,
+    "noun": "Appointment",
+    "name": "Client alias",
+    "res": "Stylist",
+    "metric": "Service",
+    "states": [
+      "Reserved",
+      "Arrived",
+      "Complete"
+    ],
+    "actions": [
+      "Check in",
+      "Complete"
+    ],
+    "place": "Studio",
+    "units": [
+      "Ali",
+      "Jay",
+      "Kim"
+    ],
+    "capacity": [],
+    "choices": [
+      "Cut",
+      "Style",
+      "Trim"
+    ]
+  }
+}

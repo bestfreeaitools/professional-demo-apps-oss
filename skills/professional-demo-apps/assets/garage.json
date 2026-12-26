@@ -1,0 +1,13 @@
+{
+ "project":"Workshop booking tutorial","locale":"en-GB","synthetic":true,
+ "selected":"Garage bookings",
+ "research":[{"claim":"The fictional workshop has one service bay.","source":"Tutorial scenario","basis":"fixture"}],
+ "alternatives":[{"name":"Paper diary","gap":"Conflicting slots require manual checks","source":"Tutorial assumption"}],
+ "requirements":[{"id":"R1","actor":"Service advisor","goal":"Reserve the bay","acceptance":"Reject a second reservation for the same slot and preserve the first."}],
+ "flows":[{"requirement":"R1","screen":"Bay calendar","start":"requested","end":"booked","exception":"Offer a different slot when occupied."}],
+ "design":{"keyboard":"Tab through slots and press Enter to select","mobile":"Use a single-day list","status":"Show text for each booking status"},
+ "records":[{"id":"B1","status":"booked"},{"id":"B2","status":"requested"},{"id":"B3","status":"requested"}],
+ "checks":[{"requirement":"R1","result":"NOT VERIFIED"}],
+ "limitations":"Planning fixture only. No browser test has run.",
+ "feedback":[{"requirement":"R1","priority":"P1","observation":"Simulated concern about overlapping bookings","retest":"Try booking the same bay and slot twice."}]
+}

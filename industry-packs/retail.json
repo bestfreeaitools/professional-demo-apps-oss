@@ -1,0 +1,116 @@
+{
+  "project": "Foundry",
+  "selected": "Stock requests",
+  "locale": "en-GB",
+  "synthetic": true,
+  "research": [
+    {
+      "claim": "Reserve units once and release on cancellation.",
+      "basis": "fixture",
+      "source": "Illustrative workflow"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Manual register",
+      "gap": "Reject requests exceeding available stock.",
+      "source": "Design assumption"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "actor": "Stock lead",
+      "goal": "Allocate a stock request",
+      "acceptance": "Reject requests exceeding available stock."
+    },
+    {
+      "id": "R2",
+      "actor": "Stock lead",
+      "goal": "Track progress",
+      "acceptance": "Advance one state and refresh the status counts."
+    }
+  ],
+  "flows": [
+    {
+      "requirement": "R1",
+      "screen": "Stock requests",
+      "start": "Requested",
+      "end": "Picked",
+      "exception": "Reject requests exceeding available stock."
+    },
+    {
+      "requirement": "R2",
+      "screen": "Stock requests",
+      "start": "Picked",
+      "end": "Collected",
+      "exception": "Reject an invalid transition."
+    }
+  ],
+  "design": {
+    "keyboard": "Use labelled controls and Escape to close",
+    "mobile": "Show stock list",
+    "status": "Display state as text"
+  },
+  "records": [
+    {
+      "id": "RE-101",
+      "label": "SKU-01",
+      "unit": "A",
+      "amount": 3,
+      "hour": 9,
+      "status": "Requested"
+    },
+    {
+      "id": "RE-102",
+      "label": "SKU-02",
+      "unit": "B",
+      "amount": 2,
+      "hour": 10,
+      "status": "Picked"
+    },
+    {
+      "id": "RE-103",
+      "label": "SKU-03",
+      "unit": "C",
+      "amount": 4,
+      "hour": 11,
+      "status": "Collected"
+    }
+  ],
+  "checks": [
+    {
+      "requirement": "R1",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement": "R2",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "limitations": "Synthetic single-day exercise. No real integrations. Recheck after customization.",
+  "ui": {
+    "idx": 4,
+    "noun": "Stock request",
+    "name": "SKU",
+    "res": "Stockroom",
+    "metric": "Units",
+    "states": [
+      "Requested",
+      "Picked",
+      "Collected"
+    ],
+    "actions": [
+      "Pick",
+      "Collect"
+    ],
+    "place": "Shop",
+    "units": [
+      "A",
+      "B",
+      "C"
+    ],
+    "capacity": [],
+    "choices": []
+  }
+}

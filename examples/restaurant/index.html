@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gk3CraMJZ2ku/OpX/taeRACEcwY2vmZe0hE4I5Gamkw='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juniper · Dinner service</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;--bg:#f6f4ec;--ink:#173e36;--mut:#526a63;--line:#dae0d7;--paper:#fffef9;--accent:#175546;--on:white;--tint:#dceee3;--warn:#ffdfb8;--radius:17px}
+.property{--bg:#f1f4fa;--ink:#1a2543;--mut:#51617f;--line:#dbe1ef;--paper:white;--accent:#4745ba;--tint:#e6e7ff;--warn:#ffe1d8;--radius:11px}
+.garage{color-scheme:dark;--bg:#15171b;--ink:#f5f5f4;--mut:#b2b7c1;--line:#393c44;--paper:#22252a;--accent:#ffc455;--on:#221c12;--tint:#423520;--warn:#643928;--radius:7px}
+header,.row,.tools,.heading,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.heading,.row{justify-content:space-between}header{padding:17px max(4%,calc((100% - 1200px)/2));background:var(--accent);color:var(--on)}.garage header{color:var(--ink);background:var(--paper);border-top:4px solid var(--accent)}header b{font-size:23px;letter-spacing:-1px}.restaurant header b,.restaurant h1{font-family:Georgia;font-weight:400}.restaurant header b{font-size:29px}.garage header b,.garage h1{font-weight:900;text-transform:uppercase;font-style:italic}.garage header b{color:var(--accent)}main{width:92%;max-width:1200px;margin:32px auto}h1{font-size:clamp(32px,4vw,46px);line-height:1.15;letter-spacing:-1.4px;margin:6px 0}h2{font-size:20px;margin:0}small,.muted,footer{color:var(--mut);font-size:13px}header span{font-size:13px}button,input,select{font:inherit;color:inherit;padding:10px 14px;min-height:44px;border-radius:9px;background:var(--paper);border:1px solid var(--line);max-width:100%}button{font-weight:600;cursor:pointer;font-size:14px}button:hover{box-shadow:inset 0 0 0 2px currentColor}button.primary{background:var(--accent);color:var(--on);border-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #398ee9;outline-offset:2px}
+.stats,.units,.lanes{display:grid;gap:14px;margin:23px 0;grid-template-columns:repeat(4,1fr)}.stats article,.unit,.ticket,dialog{padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}.stats strong{display:block;font-size:30px;letter-spacing:-1px}.stats article:first-child{background:var(--tint)}.stats article{min-width:0;overflow-wrap:anywhere}.units{grid-template-columns:repeat(6,1fr);margin:14px 0 25px}.unit{text-align:left;display:grid;gap:7px;font-weight:400}.unit b{font-size:19px}.unit.active{background:var(--tint);border-color:var(--accent)}.unit i{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.unit em{display:block;background:var(--accent);height:100%}
+.tools{margin:15px 0}.tools input{flex:1;min-width:140px}.ticket{margin-bottom:10px;display:grid;grid-template-columns:72px 2fr 1fr 1fr 1.2fr auto;align-items:center;gap:14px;overflow-wrap:anywhere}.ticket div{min-width:0}.ticket b{display:block}.pill{display:inline-block;padding:5px 10px;font-size:13px;font-weight:600;border-radius:20px;background:var(--bg)}.s1{background:var(--tint)}.urgent{background:var(--warn);padding:4px 8px;border-radius:5px}.actions{gap:6px}.actions button{padding:8px 12px}.property #list{display:grid;grid-template-columns:1fr 1fr;gap:14px}.property .ticket{grid-template-columns:1fr 1fr 1fr;margin:0;border-left:4px solid var(--accent)}.property .ticket .subject{grid-column:span 2}.property .actions{grid-column:span 3;border-top:1px solid var(--line);padding-top:12px}.garage .ticket{grid-template-columns:1fr 1fr;align-content:start}.garage .subject,.garage .actions{grid-column:span 2}.garage .ticket time{color:var(--accent);font:bold 19px monospace}.garage .ticket .subject{grid-row:2}.lanes{margin-top:10px}.lane{min-width:0}.lane h3{border-bottom:2px solid var(--accent);padding-bottom:9px}.lane .ticket>div:nth-child(3){display:none}footer{margin-top:25px;border-top:1px solid var(--line);padding-top:16px}dialog{width:min(430px,94vw);color:inherit;padding:25px}dialog::backdrop{background:#07122288}label{display:grid;gap:4px;margin:13px 0;font-size:14px}label input,label select{width:100%}#error{background:var(--warn);padding:8px}#error:empty{display:none}#msg{font-weight:600;margin:10px 0}.empty{padding:30px;text-align:center}
+@media(max-width:980px){.units{grid-template-columns:repeat(3,1fr)}.lanes{grid-template-columns:repeat(2,1fr)}.ticket{grid-template-columns:1fr 2fr 1fr}.ticket .actions{grid-column:span 2}.property #list{grid-template-columns:1fr}.stats article{padding:12px}}
+@media(max-width:660px){main{margin:18px auto}.stats,.units{grid-template-columns:repeat(2,1fr);gap:8px}.stats strong{font-size:24px}.lanes{grid-template-columns:1fr}.ticket,.property .ticket{grid-template-columns:1fr 1fr;gap:12px;padding:14px}.property .actions,.property .ticket .subject{grid-column:span 2}.ticket .subject{grid-column:span 2;grid-row:2}.tools>*{flex:1 1 44%;min-width:0}.tools input{flex-basis:100%}header{gap:4px}header span{width:100%}.heading{gap:10px}.unit{padding:12px}}
+</style></head>
+<body>
+<header><b id="brand"></b><span id="place"></span><span>Demo · Fictional data only</span></header>
+<main>
+<div class="heading"><div><small>THU 14 MAY 2026 &nbsp; / &nbsp; SAMPLE DAY</small><h1 id="title"></h1></div><div class="actions"><button id="reset">Reset</button><button class="primary" id="add"></button></div></div>
+<section class="stats" id="stats" aria-label="Day totals"></section>
+<section id="resource"></section>
+<div class="row"><h2 id="section"></h2><small id="count"></small></div>
+<div class="tools"><input id="search" type="search" aria-label="Search records"><select id="filter" aria-label="Status filter"></select><select id="who" aria-label="Resource filter"></select><button id="clear">Clear</button></div>
+<div id="msg" role="status"></div><section id="list"></section>
+<footer id="note"></footer>
+</main>
+<dialog id="modal" aria-labelledby="caption"><form id="form"><h2 id="caption"></h2><div id="fields"></div><p id="error" role="alert"></p><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div></form></dialog>
+<script>
+const pack={
+  "project": "Juniper",
+  "selected": "Dinner service",
+  "locale": "en-GB",
+  "synthetic": true,
+  "research": [
+    {
+      "claim": "Table capacity is fixed at 2, 4 or 6. Each sitting lasts one hour.",
+      "basis": "fixture",
+      "source": "Illustrative workflow"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Manual register",
+      "gap": "Reject parties larger than table capacity and overlapping reservations.",
+      "source": "Design assumption"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "actor": "Host",
+      "goal": "Allocate a reservation",
+      "acceptance": "Reject parties larger than table capacity and overlapping reservations."
+    },
+    {
+      "id": "R2",
+      "actor": "Host",
+      "goal": "Track progress",
+      "acceptance": "Advance one state and refresh the status counts."
+    }
+  ],
+  "flows": [
+    {
+      "requirement": "R1",
+      "screen": "Dinner service",
+      "start": "Booked",
+      "end": "Seated",
+      "exception": "Reject parties larger than table capacity and overlapping reservations."
+    },
+    {
+      "requirement": "R2",
+      "screen": "Dinner service",
+      "start": "Seated",
+      "end": "Finished",
+      "exception": "Reject an invalid transition."
+    }
+  ],
+  "design": {
+    "keyboard": "Use labelled controls and Escape to close",
+    "mobile": "Stack table cards",
+    "status": "Display state as text"
+  },
+  "records": [
+    {
+      "id": "RE-101",
+      "label": "Alder",
+      "unit": "T01",
+      "amount": 2,
+      "hour": 17,
+      "status": "Seated"
+    },
+    {
+      "id": "RE-102",
+      "label": "Finch",
+      "unit": "T02",
+      "amount": 4,
+      "hour": 17,
+      "status": "Seated"
+    },
+    {
+      "id": "RE-103",
+      "label": "Moss",
+      "unit": "T04",
+      "amount": 3,
+      "hour": 18,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-104",
+      "label": "Wren",
+      "unit": "T05",
+      "amount": 5,
+      "hour": 18,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-105",
+      "label": "Cedar",
+      "unit": "T06",
+      "amount": 2,
+      "hour": 19,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-106",
+      "label": "Brook",
+      "unit": "T03",
+      "amount": 2,
+      "hour": 20,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-107",
+      "label": "Elm",
+      "unit": "T02",
+      "amount": 4,
+      "hour": 20,
+      "status": "Booked"
+    },
+    {
+      "id": "RE-108",
+      "label": "Bay",
+      "unit": "T01",
+      "amount": 2,
+      "hour": 16,
+      "status": "Finished"
+    }
+  ],
+  "checks": [
+    {
+      "requirement": "R1",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement": "R2",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "limitations": "Synthetic single-day exercise. No real integrations. Recheck after customization.",
+  "ui": {
+    "idx": 0,
+    "noun": "Reservation",
+    "name": "Guest alias",
+    "res": "Table",
+    "metric": "Guests",
+    "states": [
+      "Booked",
+      "Seated",
+      "Finished"
+    ],
+    "actions": [
+      "Seat party",
+      "Finish visit"
+    ],
+    "place": "North room",
+    "units": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06"
+    ],
+    "capacity": [
+      2,
+      4,
+      2,
+      4,
+      6,
+      6
+    ],
+    "choices": []
+  }
+};
+const $=id=>document.getElementById(id), u=pack.ui, n=u.idx, key='pda-day-v3-'+n;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=arr=>arr.map(x=>'<option>'+esc(x)+'</option>').join('');
+const hours=Array.from({length:n?10:7},(_,i)=>i+(n?8:16)), clock=h=>String(h).padStart(2,'0')+':00';
+let records=structuredClone(pack.records), temporary=false, invalidStorage=false;
+const capacity=x=>u.capacity[u.units.indexOf(x)];
+function valid(r){
+ if(!r || typeof r!=='object')return false;
+ return typeof r.label==='string' && r.label.trim() && r.label.length<=60 && typeof r.id==='string' && /^[A-Z]{2}-[0-9]{1,8}$/.test(r.id) && hours.includes(r.hour) && u.units.includes(r.unit) && u.states.includes(r.status) && Number.isInteger(r.amount) && r.amount>=1 && r.amount<=(n===0?capacity(r.unit):n===1?3:9999);
+}
+try{
+ const past=JSON.parse(localStorage.getItem(key));
+ if(Array.isArray(past)&&past.every(valid)&&new Set(past.map(x=>x.id)).size===past.length&&new Set(past.map(x=>x.unit+'|'+x.hour)).size===past.length)records=past;
+ else if(past!==null)invalidStorage=true;
+}catch{temporary=true}
+document.body.className=['restaurant','property','garage'][n];
+$('brand').textContent=pack.project;$('title').textContent=pack.selected;$('place').textContent=u.place;
+$('section').textContent=['Guest list','Dispatch queue','Service lanes'][n];
+$('search').placeholder=['Search guest or booking ID','Search repair, unit or ID','Search vehicle, service or ID'][n];
+$('filter').innerHTML='<option value="">All statuses</option>'+opts(u.states);
+$('who').innerHTML='<option value="">All '+u.res.toLowerCase()+'s</option>'+opts(u.units);
+$('add').textContent='+ New '+u.noun.toLowerCase();
+function persist(){
+ invalidStorage=false;
+ try{localStorage.setItem(key,JSON.stringify(records));temporary=false}catch{temporary=true}
+}
+function ticket(r){
+ const state=u.states.indexOf(r.status);
+ return '<article class="ticket"><time>'+clock(r.hour)+'</time><div class="subject"><b>'+esc(r.label)+'</b><small>'+r.id+'</small></div><div>'+r.unit+'</div><div><span class="'+(n===1&&r.amount===1?'urgent':'')+'">'+[r.amount+(r.amount===1?' guest':' guests'),u.choices[r.amount-1],'£'+r.amount][n]+'</span></div><div><span class="pill s'+state+'">'+r.status+'</span></div><div class="actions"><button data-edit="'+r.id+'" aria-label="Edit '+r.id+'">Edit</button>'+(state<2?'<button class="primary" data-next="'+r.id+'">'+u.actions[state]+'</button>':'')+'</div></article>';
+}
+function render(message=''){
+ $('msg').textContent=message;
+ const total=records.reduce((a,r)=>a+r.amount,0);
+ const extra=[['Covers',total],['Urgent open',records.filter(r=>r.amount===1&&r.status!==u.states[2]).length],['Quoted total','£'+total.toLocaleString('en-GB')]][n];
+ $('stats').innerHTML=[extra,...u.states.map(s=>[s,records.filter(r=>r.status===s).length])].map(([a,b])=>'<article><small>'+a+'</small><strong>'+b+'</strong></article>').join('');
+ const who=$('who').value, status=$('filter').value,q=$('search').value.trim().toLowerCase();
+ const shown=records.filter(r=>(!who||r.unit===who)&&(!status||r.status===status)&&(r.label+' '+r.unit+' '+r.id).toLowerCase().includes(q)).sort((a,b)=>n===1?Number(a.status===u.states[2])-Number(b.status===u.states[2])||a.amount-b.amount||a.hour-b.hour:a.hour-b.hour);
+ $('count').textContent=shown.length+' of '+records.length;
+ if(n===0)$('resource').innerHTML='<div class="row"><h2>Dining room</h2><small>1-hour sittings · Select a table to filter</small></div><div class="units">'+u.units.map(x=>{
+ let num=records.filter(r=>r.unit===x).length;
+ return '<button data-table="'+x+'" aria-pressed="'+(x===who)+'" class="unit '+(x===who?'active':'')+'"><b>'+x+' · '+capacity(x)+' seats</b><i><em style="display:block;width:'+100*num/hours.length+'%"></em></i><small>'+num+' / '+hours.length+' slots booked</small></button>'}).join('')+'</div>';
+ $('list').className=n===2&&shown.length?'lanes':'';
+ $('list').innerHTML=!shown.length?'<p class="empty">No matching records. Clear filters or add a new entry.</p>':n===2?u.units.filter(x=>!who||x===who).map(x=>{
+ const jobs=shown.filter(r=>r.unit===x);return '<section class="lane"><h3>'+x+' · '+jobs.length+'</h3>'+(jobs.map(ticket).join('')||'<small>No matching jobs</small>')+'</section>'}).join(''):shown.map(ticket).join('');
+ $('note').textContent=(temporary?'Storage unavailable. Changes last for this session only.':'Saved in this browser only. ')+ ' Day totals include all records. '+pack.research[0].claim;
+}
+function clearFilters(){for(const k of ['who','search','filter'])$(k).value=''}
+let editId=null,mode='';
+function openForm(r){
+ editId=r?.id;mode='edit';
+ $('caption').textContent=(r?'Edit ':'New ')+u.noun.toLowerCase();
+ $('fields').innerHTML='<label>'+u.name+'<input id="subject" required maxlength="60" autocomplete="off"></label><label>'+u.res+'<select id="unit">'+opts(u.units)+'</select></label><label>Start time · 1 hour<select id="hour">'+opts(hours.map(clock))+'</select></label><label>'+u.metric+(n===1?'<select id="amount">'+opts(u.choices)+'</select>':'<input id="amount" type="number" required min="1" max="'+(n===0?6:9999)+'" step="1">')+'</label>'+(r?'<button type="button" id="remove">Remove record</button>':'');
+ $('subject').value=r?.label||'';
+ $('unit').value=r?.unit||$('who').value||u.units[0];
+ $('hour').value=clock(r?.hour??hours.find(h=>!records.some(x=>x.unit===$('unit').value&&x.hour===h))??hours[0]);
+ if(n===1)$('amount').selectedIndex=(r?.amount||2)-1;else $('amount').value=r?.amount||(n?100:2);
+ if(r)$('remove').onclick=()=>confirmAction('remove');
+ $('save').textContent='Save';$('error').textContent='';$('modal').showModal();$('subject').focus();
+}
+function confirmAction(action){
+ mode=action;$('error').textContent='';$('caption').textContent=action==='reset'?'Restore sample day?':'Remove '+editId+'?';
+ $('fields').textContent=action==='reset'?'All local edits for this workspace will be lost.':'This frees the reserved hour.';
+ $('save').textContent=action==='reset'?'Restore':'Remove';
+ if(!$('modal').open)$('modal').showModal();$('cancel').focus();
+}
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ if(mode==='reset')records=structuredClone(pack.records);
+ else if(mode==='remove')records=records.filter(x=>x.id!==editId);
+ else{
+ const old=records.find(x=>x.id===editId);
+ const next=Math.max(100,...records.map(x=>Number(x.id.split('-')[1])))+1;
+ const r={label:$('subject').value.trim(),unit:$('unit').value,hour:parseInt($('hour').value,10),amount:n===1?$('amount').selectedIndex+1:Number($('amount').value),status:old?.status||u.states[0],id:old?.id||pack.records[0].id.slice(0,3)+next};
+ if(!r.label){$('error').textContent='Enter a name or description.';return}
+ if(!valid(r)){$('error').textContent=n===0?'This table seats '+capacity(r.unit)+'. Choose a larger table.':'Check your entry.';return}
+ if(records.some(x=>x.id!==r.id&&x.unit===r.unit&&x.hour===r.hour)){$('error').textContent='This slot is already booked. Choose a different time or '+u.res.toLowerCase()+'.';return}
+ if(old)Object.assign(old,r);else records.push(r);
+ }
+ $('modal').close();persist();clearFilters();render(mode==='reset'?'Sample day restored.':mode==='remove'?'Record removed.':'Saved.');
+};
+$('add').onclick=()=>openForm();$('reset').onclick=()=>confirmAction('reset');$('cancel').onclick=()=>$('modal').close();
+$('clear').onclick=()=>{clearFilters();render()};
+for(const k of ['who','search','filter'])$(k).oninput=()=>render();
+$('resource').onclick=e=>{const t=e.target.closest('[data-table]')?.dataset.table;if(t){$('who').value=$('who').value===t?'':t;render();document.querySelector('[data-table="'+t+'"]').focus()}};
+$('list').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const r=records.find(x=>x.id===(b.dataset.edit||b.dataset.next));if(!r)return;
+ if(b.dataset.edit)return openForm(r);
+ r.status=u.states[u.states.indexOf(r.status)+1];persist();render(r.id+' · '+r.status);
+ (document.querySelector('[data-edit="'+r.id+'"]')||$('filter')).focus({preventScroll:true});
+};
+render(invalidStorage?'Invalid saved records ignored. Showing the sample day.':'');
+</script></body></html>

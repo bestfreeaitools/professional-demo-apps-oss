@@ -1,0 +1,12 @@
+# Change history
+
+These entries describe local review builds. They do not represent public releases.
+
+| Candidate | Main change |
+| --- | --- |
+| [0.6.0-rc.1](RELEASE.md) | Security hardening, dependency locks and final audit |
+| 0.5.0-rc.1 | Documentation, screenshots, community policies and release checks |
+| 0.4.0-rc.1 | Installer tests, Codex discovery, reliability suite and CI matrix |
+| 0.3.0-rc.1 | Three working dashboards, five industry briefs, browser tests |
+| 0.2.0-rc.1 | Twelve-stage workflow reviewer and structured integration tests |
+| 0.1.0-rc.1 | Self-contained skill, original templates and MIT license |

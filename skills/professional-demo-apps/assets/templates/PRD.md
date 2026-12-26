@@ -1,0 +1,11 @@
+# Prototype requirements
+- Selected niche, locale and buyer:
+- Principal task and measurable outcome:
+- Evidence, dates, assumptions and open questions:
+- Scope and excluded production services:
+- Screens, roles and permissions shown for illustration:
+- Required entities and KPI formulas:
+- Happy path and exception path:
+- Given / when / then acceptance criteria:
+- Mobile and keyboard acceptance:
+- Local build scope and user decision:

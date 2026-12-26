@@ -1,0 +1,157 @@
+{
+  "project": "Apex / 04",
+  "selected": "Workshop board",
+  "locale": "en-GB",
+  "synthetic": true,
+  "research": [
+    {
+      "claim": "An allocated service uses a one-hour bay slot. Quotes are estimates, never collected payments.",
+      "basis": "fixture",
+      "source": "Illustrative workflow"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Manual register",
+      "gap": "Preserve an existing booking when another job uses the same bay and hour.",
+      "source": "Design assumption"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "actor": "Service advisor",
+      "goal": "Allocate a job card",
+      "acceptance": "Preserve an existing booking when another job uses the same bay and hour."
+    },
+    {
+      "id": "R2",
+      "actor": "Service advisor",
+      "goal": "Track progress",
+      "acceptance": "Advance one state and refresh the status counts."
+    }
+  ],
+  "flows": [
+    {
+      "requirement": "R1",
+      "screen": "Workshop board",
+      "start": "Scheduled",
+      "end": "In service",
+      "exception": "Preserve an existing booking when another job uses the same bay and hour."
+    },
+    {
+      "requirement": "R2",
+      "screen": "Workshop board",
+      "start": "In service",
+      "end": "Ready",
+      "exception": "Reject an invalid transition."
+    }
+  ],
+  "design": {
+    "keyboard": "Use labelled controls and Escape to close",
+    "mobile": "Collapse bay lanes",
+    "status": "Display state as text"
+  },
+  "records": [
+    {
+      "id": "GA-101",
+      "label": "Orion · Brake pads",
+      "unit": "Bay 01",
+      "amount": 240,
+      "hour": 9,
+      "status": "In service"
+    },
+    {
+      "id": "GA-102",
+      "label": "Comet · Diagnostics",
+      "unit": "Bay 02",
+      "amount": 95,
+      "hour": 9,
+      "status": "In service"
+    },
+    {
+      "id": "GA-103",
+      "label": "Nova · Oil change",
+      "unit": "Bay 03",
+      "amount": 110,
+      "hour": 10,
+      "status": "Scheduled"
+    },
+    {
+      "id": "GA-104",
+      "label": "Pulsar · Alignment",
+      "unit": "Bay 04",
+      "amount": 80,
+      "hour": 11,
+      "status": "Scheduled"
+    },
+    {
+      "id": "GA-105",
+      "label": "Atlas · Battery",
+      "unit": "Bay 01",
+      "amount": 175,
+      "hour": 13,
+      "status": "Scheduled"
+    },
+    {
+      "id": "GA-106",
+      "label": "Vega · Tyres",
+      "unit": "Bay 03",
+      "amount": 390,
+      "hour": 14,
+      "status": "Scheduled"
+    },
+    {
+      "id": "GA-107",
+      "label": "Luna · Inspection",
+      "unit": "Bay 02",
+      "amount": 85,
+      "hour": 8,
+      "status": "Ready"
+    },
+    {
+      "id": "GA-108",
+      "label": "Terra · Filters",
+      "unit": "Bay 04",
+      "amount": 65,
+      "hour": 8,
+      "status": "Ready"
+    }
+  ],
+  "checks": [
+    {
+      "requirement": "R1",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement": "R2",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "limitations": "Synthetic single-day exercise. No real integrations. Recheck after customization.",
+  "ui": {
+    "idx": 2,
+    "noun": "Job card",
+    "name": "Vehicle & service",
+    "res": "Service bay",
+    "metric": "Quote (£)",
+    "states": [
+      "Scheduled",
+      "In service",
+      "Ready"
+    ],
+    "actions": [
+      "Start service",
+      "Mark ready"
+    ],
+    "place": "Workshop 01",
+    "units": [
+      "Bay 01",
+      "Bay 02",
+      "Bay 03",
+      "Bay 04"
+    ],
+    "capacity": [],
+    "choices": []
+  }
+}
