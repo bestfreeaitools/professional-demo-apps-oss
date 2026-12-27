@@ -17,5 +17,5 @@ Use a clean staging directory. This procedure ends at a local candidate. Publica
 - [ ] Approve the destination, public visibility, release tag and final archive. Keep the original private repository private.
 - [ ] Establish monitored security and conduct reporting routes. Confirm the governance policy and responsible maintainers.
 - [ ] After authorization, run hosted CI and verify branch protections, permissions and issue forms. Record any failed or unverified checks.
-- [ ] Review [draft notes](../RELEASE.md), update local-only status statements to match the actual release and recheck final bytes. Publish only the approved artifact. Verify a fresh download against its digest.
+- [ ] Review [release notes](../RELEASE.md) against the approved source, tag and validation evidence. Verify the final build, publish only after owner approval, and compare a fresh download against its digest.
 - [ ] If a defect is found, pause distribution, notify affected users and issue a corrected version. Avoid silently replacing a published tag.

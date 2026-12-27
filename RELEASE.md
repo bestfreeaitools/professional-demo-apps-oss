@@ -1,9 +1,30 @@
-# Professional Demo Apps v0.6.0-rc.4
+# Professional Demo Apps v0.6.0
 
-**Draft release notes · local review candidate**
+First official open-source release, prepared for maintainer approval. Professional Demo Apps is an MIT-licensed, self-contained workflow skill and static prototype toolkit for small-business software.
 
-The first public CodeQL scan of rc.3 identified a case-sensitive script-tag regular expression in the secret scanner's report checker (alert #1, py/bad-tag-filter). This revision replaces it with Python's standard-library HTMLParser and verifies that the CSP script-src directive contains only the digest of the one plain inline script. The exception remains limited to the same three reviewed paths, line and finding type. Twenty regression tests exercise supported tags and fail-closed behavior; they run in the existing secrets job.
+## Highlights
 
-The example dashboards, industry packs, reviewer logic, dependency locks, action pins and MIT license remain unchanged. The parser is a consistency check for our static examples, not an HTML sanitizer. Production exploitability was not established.
+- A twelve-stage, approval-gated workflow from niche selection and research through planning, prototype QA and handoff.
+- Ten reusable documents for research, requirements, architecture, design, build prompts, synthetic data, QA and iteration.
+- Three interactive offline examples: restaurant dinner service, property maintenance dispatch and garage workshop bookings. Explore them through START.html, with fictional data and no API key or account.
+- Five structured industry briefs, including salon and retail planning exercises.
+- A standard-library Python reviewer for consistent briefs and fixtures; local validation and project-scoped installation workflows.
+- Documentation, six desktop/mobile screenshots, contribution guidance, governance, support and security reporting.
 
-Extract into a fresh directory and follow [INSTALL.md](INSTALL.md). See [TEST-REPORT.md](TEST-REPORT.md) and [COMPATIBILITY.md](COMPATIBILITY.md). The rc.3 hosted toolkit jobs passed without warnings. This revision is local only; the protected pull request, hosted CI and CodeQL closure have not been verified. Live model inference remains unverified.
+## Security and reliability
+
+The audited rc.4 baseline replaces a case-sensitive HTML script-tag regular expression with standard-library HTMLParser and strict single-script/CSP digest checks. Twenty regression cases cover fail-closed behavior. The checker is not a general HTML sanitizer. GitHub CodeQL alert #1 was fixed via pull request #1; the baseline subsequently passed all six toolkit jobs and both CodeQL analyses on main.
+
+The stable version revises release metadata and documentation only. The examples, reviewer, executable test logic, dependency locks, SHA-pinned workflow actions and MIT license remain unchanged. The stable revision must pass hosted validation before publication. See [test report](TEST-REPORT.md).
+
+## Installation
+
+Download and extract the approved archive into a new directory. Verify its separately supplied SHA-256, then follow [installation instructions](INSTALL.md) and [quickstart](docs/quickstart.md). The static demos need only a browser; the optional reviewer needs Python 3.10 or newer. Copy the complete skill folder into a disposable project if using an agent.
+
+## Compatibility and limitations
+
+Local installer layouts for Codex, Claude Code and Cursor have been exercised; local Codex skill discovery has been checked. Live model behavior, Claude Code and Cursor host discovery, comparative agent quality, physical devices and non-Chromium browser coverage remain unverified. These prototypes are not production systems: no authentication, shared backend, real payments or live integrations. Use fictional records only.
+
+## Contribute
+
+See [contribution guidance](CONTRIBUTING.md), [security policy](SECURITY.md), [roadmap](ROADMAP.md) and [MIT license](LICENSE). Report vulnerabilities privately, never in public issues containing sensitive information.
