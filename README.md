@@ -2,7 +2,7 @@
 
 Turn a small-business workflow into a testable, static prototype with a coding agent. Start from a brief, map the decisions people make, and check the result against fictional records.
 
-**v0.6.0-rc.4** · [Quickstart](docs/quickstart.md) · [Screenshots](docs/gallery.md) · [Agent compatibility](COMPATIBILITY.md) · [Release notes](RELEASE.md) · [MIT](LICENSE)
+**v0.6.0** · [Quickstart](docs/quickstart.md) · [Screenshots](docs/gallery.md) · [Agent compatibility](COMPATIBILITY.md) · [Release notes](RELEASE.md) · [MIT](LICENSE)
 
 ![Apex workshop board with four service bays, eight fictional jobs and a £1,240 quote total](docs/screenshots/garage-management.png)
 
@@ -41,6 +41,6 @@ Expect eight sample jobs across three states. See the [walkthrough](docs/quickst
 
 - [Five industry briefs](industry-packs/README.md) include salon and retail planning exercises.
 - [Architecture](docs/architecture.md) explains how the skill, reviewer and demonstrations fit together.
-- [Test report](TEST-REPORT.md) separates local results from pending host checks.
+- [Test report](TEST-REPORT.md) distinguishes local validation, hosted results for the audited baseline and remaining limitations.
 - [Contributing](CONTRIBUTING.md) · [Community conduct](CODE_OF_CONDUCT.md) · [Governance](GOVERNANCE.md) · [Support](SUPPORT.md) · [Report a security issue](SECURITY.md)
 - [Change history](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Release checklist](docs/release-checklist.md)
